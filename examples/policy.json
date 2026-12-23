@@ -1,0 +1,17 @@
+{
+  "agents": {
+    "support-agent": {
+      "run_budget": 200,
+      "tools": {
+        "orders.lookup": {"max_calls_per_minute": 30},
+        "payments.refund": {
+          "spend_arg": "amount_usd",
+          "arg_limits": {"amount_usd": 500},
+          "approval_over": 100,
+          "max_calls_per_minute": 5
+        },
+        "email.send": {"max_calls_per_minute": 5}
+      }
+    }
+  }
+}
